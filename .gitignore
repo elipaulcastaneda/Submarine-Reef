@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.js
+!index.html
+.DS_Store
+.env
+.vscode/
+*.log

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submarine Reef - Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #renderCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            pointer-events: none;
+            max-width: 300px;
+        }
+
+        .stat-line {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            min-width: 250px;
+        }
+
+        .stat-label {
+            font-weight: bold;
+        }
+
+        .stat-value {
+            color: #00ff00;
+            margin-left: 20px;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            max-width: 400px;
+        }
+
+        .control-item {
+            margin: 5px 0;
+        }
+
+        #depths {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+        }
+
+        .depth-indicator {
+            width: 20px;
+            height: 200px;
+            border: 2px solid #00ff00;
+            background: #001a00;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .depth-marker {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #00ff00;
+            opacity: 0.3;
+        }
+
+        .depth-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #00ff00;
+            opacity: 0.6;
+            transition: height 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="renderCanvas"></canvas>
+    
+    <div id="ui">
+        <div class="stat-line">
+            <span class="stat-label">DEPTH:</span>
+            <span class="stat-value" id="depthValue">0 m</span>
+        </div>
+        <div class="stat-line">
+            <span class="stat-label">SPEED:</span>
+            <span class="stat-value" id="speedValue">0 kn</span>
+        </div>
+        <div class="stat-line">
+            <span class="stat-label">HEADING:</span>
+            <span class="stat-value" id="headingValue">0°</span>
+        </div>
+        <div class="stat-line">
+            <span class="stat-label">PITCH:</span>
+            <span class="stat-value" id="pitchValue">0°</span>
+        </div>
+        <div class="stat-line">
+            <span class="stat-label">HULL:</span>
+            <span class="stat-value" id="hullValue">100%</span>
+        </div>
+    </div>
+
+    <div id="controls">
+        <strong>SUBMARINE CONTROLS</strong><br>
+        <div class="control-item">W/S - Forward/Backward</div>
+        <div class="control-item">A/D - Turn Left/Right</div>
+        <div class="control-item">Q/E - Pitch Nose Up/Down</div>
+        <div class="control-item">ALT - Boost</div>
+        <div class="control-item">Mouse - Disabled in top-down view</div>
+    </div>
+
+    <div id="depths">
+        <div style="text-align: center; margin-bottom: 10px;">DEPTH</div>
+        <div class="depth-indicator">
+            <div style="top: 33%; left: 0;" class="depth-marker"></div>
+            <div style="top: 66%; left: 0;" class="depth-marker"></div>
+            <div id="depthBar" class="depth-bar"></div>
+        </div>
+        <div style="text-align: center; font-size: 10px;">
+            <div>0 m</div>
+            <div>100 m</div>
+            <div>200 m</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
